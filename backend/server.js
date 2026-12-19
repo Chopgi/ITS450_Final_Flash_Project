@@ -1,5 +1,6 @@
 // server entry point for API
 
+require("./db");
 const express = require("express");
 const cors = require("cors");
 const coursesRouter = require("./routes/courses");
