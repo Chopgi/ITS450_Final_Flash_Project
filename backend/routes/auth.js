@@ -13,6 +13,7 @@ router.post("/auth", async (req, res) => {
   try {
     const user = await User.findOne({ username: req.body.username });
     if (!user || user.password !== req.body.password) {
+      //checks if password matches both value and datatype from the database
       return res.status(401).json({ error: "Invalid username or password" });
     }
 
