@@ -1,1 +1,1 @@
-export const API_URL = "https://sdev-255-final-project-flash-1.onrender.com";
+export const API_URL = "https://its450-final-flash-project.onrender.com";
