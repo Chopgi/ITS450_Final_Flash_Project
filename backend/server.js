@@ -17,7 +17,7 @@ app.use("/", coursesRouter);
 app.use("/", enrollRouter);
 
 app.get("/", (req, res) => {
-  res.send("SDEV Course API is running.");
+  res.send("ITS450 API is running.");
 });
 
 app.listen(port, () => {
