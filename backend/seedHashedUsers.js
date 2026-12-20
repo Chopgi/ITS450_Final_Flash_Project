@@ -1,4 +1,3 @@
-require("dotenv").config();
 require("./db");
 const crypto = require("crypto");
 const HashedUser = require("./models/hashedUser");
