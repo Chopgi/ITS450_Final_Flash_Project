@@ -12,7 +12,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
   return (
-    <BrowserRouter basename="/SDEV_255_Final_Project_Flash/">
+    <BrowserRouter basename="/ITS450_Final_Flash_Project">
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
