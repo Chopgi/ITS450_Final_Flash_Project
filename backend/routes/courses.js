@@ -32,7 +32,8 @@ router.get("/courses", loginOptional, async (req, res) => {
     );
     res.json(filtered);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -45,7 +46,8 @@ router.get("/courses/:id", async (req, res) => {
     }
     res.json(course);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -86,7 +88,8 @@ router.post("/courses", requireLogin, requireTeacher, async (req, res) => {
     });
     res.status(201).json(newCourse);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -107,7 +110,8 @@ router.put("/courses/:id", requireLogin, requireTeacher, async (req, res) => {
     const updated = await courseData.updateCourse(req.params.id, req.body);
     res.json(updated);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -143,7 +147,8 @@ router.delete(
 
       res.status(200).json({ deleted: true });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      console.error(err);
+      res.status(500).json({ error: "Internal server error" });
     }
   },
 );

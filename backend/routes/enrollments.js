@@ -32,7 +32,8 @@ router.post("/enroll/:courseId", requireLogin, async (req, res) => {
     await user.save();
     res.status(200).json({ message: "Enrolled" });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -53,7 +54,8 @@ router.delete("/enroll/:courseId", requireLogin, async (req, res) => {
     await user.save();
     res.status(200).json({ message: "Unenrolled" });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -64,7 +66,8 @@ router.get("/enrollments", requireLogin, async (req, res) => {
     );
     res.json(user.enrolledCourses);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 

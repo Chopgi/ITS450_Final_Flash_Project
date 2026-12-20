@@ -29,7 +29,8 @@ router.post("/auth", async (req, res) => {
       auth: 1,
     });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -50,7 +51,8 @@ router.post("/user", requireLogin, requireTeacher, async (req, res) => {
     await newUser.save();
     res.sendStatus(201);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -67,7 +69,11 @@ router.post("/register/student", async (req, res) => {
     await newUser.save();
     res.sendStatus(201);
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    if (err.code === 11000) {
+      return res.status(409).json({ error: "Username already taken" });
+    }
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
