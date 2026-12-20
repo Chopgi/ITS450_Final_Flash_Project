@@ -1,14 +1,14 @@
 {
-  "name": "sdev_255_final_project_flash",
+  "name": "ITS450_Final_Flash_Project",
   "version": "1.0.0",
-  "description": "Web app to control classes & schedules for students and teachers.",
-  "homepage": "https://github.com/Team-Flash-255/SDEV_255_Final_Project_Flash#readme",
+  "description": "Insecure web app to demonstrate noSQL injection vulnerabilities in an example class and schedule management app for students and teachers.",
+  "homepage": "https://github.com/Chopgi/ITS450_Final_Flash_Project#readme",
   "bugs": {
-    "url": "https://github.com/Team-Flash-255/SDEV_255_Final_Project_Flash/issues"
+    "url": "https://github.com/Chopgi/ITS450_Final_Flash_Project/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Team-Flash-255/SDEV_255_Final_Project_Flash.git"
+    "url": "git+https://github.com/Chopgi/ITS450_Final_Flash_Project.git"
   },
   "license": "ISC",
   "author": "Team Flash",
