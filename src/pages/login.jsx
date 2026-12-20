@@ -6,10 +6,15 @@ import { API_URL } from "../config";
 function Login() {
   const navigate = useNavigate();
   const [error, setError] = useState(null);
+  const [compareValueAndType, setCompareValueAndType] = useState(true);
+  //if true, it will check if the password matches both value and datatype from the database. If false, it will only check if the password matches the value from the database.
 
+  //if dbMode is not set, default to plaintext
   function handleSubmit(e) {
     e.preventDefault();
+    setError(null);
     const form = e.target;
+    const dbMode = e.nativeEvent.submitter?.value || "plaintext";
 
     // POST /auth with username and password
     fetch(`${API_URL}/auth`, {
@@ -18,6 +23,8 @@ function Login() {
       body: JSON.stringify({
         username: form.username.value,
         password: form.pswd.value,
+        dbMode: dbMode, //plaintext password or hashed password database mode
+        passwordCheck: compareValueAndType, //if true, secure password check, if false, insecure password check
       }),
     })
       .then((res) => res.json())
@@ -85,9 +92,41 @@ function Login() {
                 required
               />
             </div>
-            <button type="submit" className="btn btn-outline-dark">
-              Submit
+            <button
+              type="submit"
+              name="dbMode"
+              value="plaintext"
+              className="btn btn-outline-dark"
+            >
+              Login (plaintext DB)
             </button>
+            <button
+              type="submit"
+              name="dbMode"
+              value="hashed"
+              className="btn btn-outline-dark"
+            >
+              Login (hashed DB)
+            </button>
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="queryModeSwitch"
+                checked={compareValueAndType}
+                onChange={(e) => setCompareValueAndType(e.target.checked)}
+              />
+              <label
+                className="form-check-label fw-bold"
+                htmlFor="queryModeSwitch"
+              >
+                Query Handling:{" "}
+                {compareValueAndType
+                  ? "Compare Values and Types (Safe)"
+                  : "Compare Values only (Raw / Straight Insert (NoSQL Injection Vulnerable))"}
+              </label>
+            </div>
           </form>
           <p>
             Not registered? <Link to="/register">Register Here</Link>
